@@ -1,6 +1,6 @@
 [package]
 name        = "tftp-nv"
-version     = "0.1.0"
+version     = "0.1.1"
 description = "TFTP for novo-lang: the five packets of RFC 1350 and the option packet of RFC 2347, built and read in a caller's buffer, and the lock-step transfer as a step a caller drives with a timer, for a client or a server, with blksize, timeout and tsize negotiated. No sockets and no allocation."
 license     = "Apache-2.0"
 stability   = "experimental"

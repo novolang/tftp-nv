@@ -58,6 +58,7 @@ use tftpxfer
 // The server's file: five bytes, which is one short block.
 fn serve_block(var out: tftpwire.TftpPacket) -> Int
     for b in [10, 20, 30, 40, 50]
+        // Five bytes fit the packet.
         let _ = tftpwire.push_data(var out, b)
     5
 
@@ -69,12 +70,12 @@ fn main() [io]
 
     // 1. The client's first packet is the request.
     let ask = tftpxfer.start(var client)
-    let _ = tftpxfer.compose_request(var client, var to_server, "fw.bin", "octet")
+    tftpxfer.compose_request(var client, var to_server, "fw.bin", "octet")
 
     // 2. The server reads the request and answers with DATA 1.
     server = tftpxfer.server(tftpwire.parse_request(var to_server), 512, 5)
     let reply = tftpxfer.start(var server)
-    let _ = tftpxfer.compose(var server, reply, var to_client)
+    tftpxfer.compose(var server, reply, var to_client)
     let n = serve_block(var to_client)
     tftpxfer.data_sent(var server, n)
 
