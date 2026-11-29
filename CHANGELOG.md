@@ -5,6 +5,13 @@ All notable changes to tftp-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2 — 2026-11-29
+
+### Changed
+
+- tftpwire calls `ascii.lower` where it held a private `lower`.  No signature and no answer changes.
+- The toolchain floor is 0.26.3, the release that has these calls.
+
 ## 0.1.1
 
 ### Changed

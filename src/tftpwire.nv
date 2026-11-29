@@ -329,14 +329,6 @@ fn build_oack(var out: TftpPacket, blksize: Int, timeout: Int, tsize: Int) -> Bo
     ok = ok and put_option(var out, "tsize", tsize)
     seal(var out, ok)
 
-// The lower-case form of an ASCII letter; any other byte is unchanged.
-@tier(embedded)
-@no_alloc
-fn lower(b: Int) -> Int []
-    if b >= 65 and b <= 90
-        return b + 32
-    b
-
 // The index of the first zero byte at or after `from`, or -1.
 @tier(embedded)
 @no_alloc
@@ -354,7 +346,7 @@ fn spells(var pkt: TftpPacket, off: Int, len: Int, name: Str) -> Bool []
     if len != str.len(name)
         return false
     for i in 0..len
-        if lower(pkt[off + i] as Int) != lower(str.byte_at_or(name, i, 0))
+        if ascii.lower(pkt[off + i] as Int) != ascii.lower(str.byte_at_or(name, i, 0))
             return false
     true
 
