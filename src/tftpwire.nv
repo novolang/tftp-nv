@@ -512,7 +512,7 @@ pub @tier(embedded)
 fn opcode(var pkt: TftpPacket) -> Int []
     if pkt.len() < 2
         return -1
-    let op = pkt[0] as Int * 256 + pkt[1] as Int
+    let op = bytes.read_u16_be(pkt, 0)
     if op < TFTP_OP_RRQ or op > TFTP_OP_OACK
         return -1
     op
@@ -567,7 +567,7 @@ pub @tier(embedded)
 fn block_of(var pkt: TftpPacket) -> Int []
     if pkt.len() < 4
         return -1
-    pkt[2] as Int * 256 + pkt[3] as Int
+    bytes.read_u16_be(pkt, 2)
 
 // The number of file bytes in a DATA packet: its length less the four
 // bytes of header, or -1 when the packet is shorter than that.

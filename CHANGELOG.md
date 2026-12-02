@@ -5,6 +5,13 @@ All notable changes to tftp-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.3 — 2026-12-02
+
+### Changed
+
+- `tftpwire.opcode` and `tftpwire.block_of` read their two octets with `bytes.read_u16_be` in place of a multiplication by 256 and a sum, 2 lines changed.  No signature or answer changed.  The device probe is 17,272 B where it was 17,280 B, 8 B smaller.
+- The toolchain floor is 0.26.10.
+
 ## 0.1.2 — 2026-11-29
 
 ### Changed
